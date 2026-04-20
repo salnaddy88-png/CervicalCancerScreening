@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saringan Kanser Serviks</title>
+    <!-- Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar behavior */
+        html { scroll-behavior: smooth; }
+        
+        /* Transition untuk soalan kuiz */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans relative min-h-screen">
+
+    <!-- Header / Hero Section -->
+    <header class="relative bg-teal-900 text-white pb-16 pt-16 px-4 shadow-md overflow-hidden">
+        
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0 opacity-40 bg-no-repeat bg-cover bg-[position:80%_center] md:bg-right"
+             style="background-image: url('saringan kanser serviks.jpg')"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-r from-teal-900 via-teal-800/80 to-teal-900/40"></div>
+
+        <!-- Language Switcher -->
+        <div class="absolute top-4 right-4 z-50 flex items-center bg-black/40 rounded-full p-1 backdrop-blur-sm border border-white/20">
+            <svg class="w-4 h-4 ml-2 mr-2 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <button onclick="setLang('ms')" id="btn-lang-ms" class="px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-teal-800 shadow">BM</button>
+            <button onclick="setLang('en')" id="btn-lang-en" class="px-3 py-1.5 rounded-full text-xs font-bold transition text-white hover:bg-white/20">EN</button>
+            <button onclick="setLang('zh')" id="btn-lang-zh" class="px-3 py-1.5 rounded-full text-xs font-bold transition text-white hover:bg-white/20">中文</button>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center mt-4">
+            <h1 id="hero-title" class="text-4xl md:text-6xl lg:text-7xl font-extrabold mb-4 tracking-tight bg-gradient-to-r from-white to-pink-300 bg-clip-text text-transparent drop-shadow-sm">
+                <!-- Title Injected via JS -->
+            </h1>
+            <p id="hero-subtitle" class="text-lg md:text-xl text-teal-50 max-w-2xl mx-auto mb-8 whitespace-pre-line drop-shadow-md font-medium">
+                <!-- Subtitle Injected via JS -->
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#kuiz" class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-full font-semibold transition flex items-center shadow-lg">
+                    <span id="hero-btn-check"></span> 
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+                <a href="#faq" class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-full font-semibold transition backdrop-blur-sm border border-white/30">
+                    <span id="hero-btn-faq"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Info Cards -->
+    <section class="max-w-5xl mx-auto px-4 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-rose-400">
+                <svg class="w-10 h-10 text-rose-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                <h3 id="card-0-title" class="font-bold text-lg mb-2"></h3>
+                <p id="card-0-desc" class="text-slate-600 text-sm"></p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-teal-400">
+                <svg class="w-10 h-10 text-teal-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <h3 id="card-1-title" class="font-bold text-lg mb-2"></h3>
+                <p id="card-1-desc" class="text-slate-600 text-sm"></p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-400">
+                <svg class="w-10 h-10 text-blue-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <h3 id="card-2-title" class="font-bold text-lg mb-2"></h3>
+                <p id="card-2-desc" class="text-slate-600 text-sm"></p>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-4xl mx-auto px-4 py-16 space-y-20">
+        
+        <!-- Soal Selidik Kelayakan (Quiz Section) -->
+        <section id="kuiz" class="scroll-mt-8">
+            <div class="text-center mb-8">
+                <h2 id="quiz-title" class="text-2xl md:text-3xl font-bold text-teal-800 mb-3"></h2>
+                <p id="quiz-desc" class="text-slate-600"></p>
+            </div>
+
+            <div id="quiz-container" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 min-h-[300px]">
+                <!-- Quiz content will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Soalan Lazim (FAQ Section) -->
+        <section id="faq" class="scroll-mt-8">
+            <div class="text-center mb-8">
+                <h2 id="faq-title" class="text-2xl md:text-3xl font-bold text-teal-800 mb-3"></h2>
+                <p id="faq-desc" class="text-slate-600"></p>
+            </div>
+
+            <div id="faq-container" class="space-y-4">
+                <!-- FAQ items will be injected here via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-8 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <p id="footer-copyright" class="mb-2"></p>
+            <p id="footer-disclaimer" class="text-sm text-slate-500"></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Kandungan Bahasa
+        const content = {
+            ms: {
+                hero: {
+                    title: "SARINGAN KANSER SERVIKS",
+                    subtitle: "Pencegahan bermula dengan pengesanan awal.\nKetahui status anda hari ini melalui platform ini.",
+                    btnCheck: "Semak Kelayakan Saya",
+                    btnFaq: "Baca Soalan Lazim"
+                },
+                cards: [
+                    { title: "Pencegahan Awal", desc: "Kanser serviks boleh dicegah sepenuhnya jika perubahan pra-kanser dikesan dan dirawat awal." },
+                    { title: "Ujian Selamat", desc: "Ujian saringan seperti HPV DNA adalah kaedah moden, selamat dan mempunyai ketepatan yang tinggi." },
+                    { title: "Saringan Berkala", desc: "Hanya perlukan beberapa minit setiap 3-5 tahun untuk melindungi masa depan kesihatan anda." }
+                ],
+                quizSection: {
+                    title: "Semak Kelayakan Saringan Anda",
+                    desc: "Jawab beberapa soalan mudah di bawah untuk mengetahui sama ada anda disarankan untuk membuat saringan sekarang.",
+                    startTitle: "Ujian Penilaian Risiko",
+                    startDesc: "Sila jawab dengan jujur. Maklumat ini adalah untuk menentukan kelayakan anda semata-mata dan tidak akan disimpan secara kekal.",
+                    startBtn: "Mula Soal Selidik",
+                    questionProgress: "Soalan {current} daripada {total}",
+                    completeText: "Siap",
+                    backBtn: "Kembali"
+                },
+                questions: [
+                    {
+                        id: 'age',
+                        question: 'Berapakah lingkungan umur anda sekarang?',
+                        options: [
+                            { label: 'Bawah 30 tahun', value: 'under_30' },
+                            { label: '30 hingga 65 tahun', value: '30_65' },
+                            { label: 'Lebih 65 tahun', value: 'over_65' }
+                        ]
+                    },
+                    {
+                        id: 'sexual_activity',
+                        question: 'Adakah anda sudah berkahwin atau pernah aktif secara seksual?',
+                        options: [
+                            { label: 'Ya', value: 'yes' },
+                            { label: 'Tidak pernah', value: 'no' }
+                        ]
+                    },
+                    {
+                        id: 'last_screening',
+                        question: 'Bilakah kali terakhir anda melakukan saringan Kanser Serviks?',
+                        options: [
+                            { label: 'Masih dalam tempoh disarankan (kurang 1-3 tahun untuk Pap Smear / 5 tahun untuk HPV)', value: 'recent' },
+                            { label: 'Melebihi tempoh disarankan', value: 'overdue' },
+                            { label: 'Tidak pernah buat saringan', value: 'never' }
+                        ]
+                    },
+                    {
+                        id: 'symptoms',
+                        question: 'Adakah anda mengalami gejala seperti pendarahan faraj tidak normal (selepas menopaus, antara haid, atau selepas hubungan seks), atau sakit pada bahagian pelvis?',
+                        options: [
+                            { label: 'Ya, saya ada gejala ini', value: 'yes' },
+                            { label: 'Tidak', value: 'no' }
+                        ]
+                    }
+                ],
+                results: {
+                    urgent: {
+                        title: 'Perhatian Perubatan Diperlukan',
+                        message: 'Berdasarkan gejala yang anda alami, anda dinasihatkan untuk berjumpa dengan doktor pakar dengan SEGERA untuk pemeriksaan lanjut. Jangan tunggu saringan rutin.',
+                        btnText: 'Tempah Temujanji Klinik Sekarang'
+                    },
+                    low_risk: {
+                        title: 'Risiko Sangat Rendah',
+                        message: 'Oleh kerana anda tidak pernah aktif secara seksual, risiko anda untuk mendapat kanser serviks adalah sangat rendah. Saringan rutin biasanya tidak diperlukan pada masa ini.'
+                    },
+                    consult: {
+                        title: 'Rujuk Pegawai Perubatan',
+                        message: 'Garis panduan umum mengesyorkan saringan berkala untuk wanita berumur 30-65 tahun. Sila bincang dengan doktor anda sama ada saringan diperlukan untuk umur anda.'
+                    },
+                    protected: {
+                        title: 'Anda Masih Dilindungi',
+                        message: 'Syabas! Oleh kerana rekod saringan anda masih dalam tempoh yang disarankan, anda tidak perlu melakukan saringan sekarang. Teruskan jadual saringan rutin anda pada masa hadapan.'
+                    },
+                    eligible: {
+                        title: 'Anda Layak Untuk Saringan!',
+                        message: 'Berdasarkan jawapan anda, anda sangat disarankan untuk melakukan saringan kanser serviks. Pengesanan awal boleh menyelamatkan nyawa.',
+                        btnText: 'Daftar Saringan Sekarang (Google Form)'
+                    },
+                    unknown: {
+                        title: 'Sila Rujuk Klinik Berdekatan',
+                        message: 'Sila hadir ke klinik kesihatan berdekatan untuk mendapatkan nasihat mengenai saringan kanser serviks.'
+                    },
+                    retakeBtn: "Buat semula penilaian",
+                    disclaimer: "*Penilaian ini adalah panduan asas sahaja dan tidak menggantikan nasihat perubatan profesional."
+                },
+                faqSection: {
+                    title: "Soalan Lazim (FAQ)",
+                    desc: "Ketahui lebih lanjut mengenai kanser serviks dan proses saringan.",
+                    list: [
+                        { question: "Apakah itu saringan kanser serviks?", answer: "Saringan kanser serviks adalah ujian untuk mengesan sel-sel abnormal atau jangkitan Human Papillomavirus (HPV) pada pangkal rahim (serviks) sebelum ia bertukar menjadi kanser. Ujian yang biasa dilakukan adalah Ujian Pap Smear atau Ujian HPV DNA." },
+                        { question: "Siapakah yang perlu menjalani saringan ini?", answer: "Semua wanita yang berumur antara 30 hingga 65 tahun dan pernah atau sedang aktif secara seksual disarankan untuk melakukan saringan secara berkala, walaupun anda telah menerima vaksin HPV." },
+                        { question: "Adakah proses saringan ini menyakitkan?", answer: "Proses ini biasanya tidak menyakitkan, tetapi anda mungkin akan berasa sedikit tidak selesa (seperti tekanan ringan). Proses ini sangat pantas dan hanya mengambil masa beberapa minit." },
+                        { question: "Berapa kerap saya perlu melakukan saringan?", answer: "Ujian Pap Smear perlu dilakukan 1 tahun sekali. Jika keputusan adalah normal untuk 2 tahun berturut-turut, ujian seterusnya boleh diulang setiap 3 tahun. Bagi Ujian HPV pula, ia disyorkan setiap 5 tahun sekali." }
+                    ]
+                },
+                footer: {
+                    copyright: "© 2026 Kempen Saringan Kanser Serviks Malaysia.",
+                    disclaimer: "Platform ini disediakan untuk tujuan kesedaran awam. Sebarang maklumat kesihatan hendaklah dirujuk kepada pengamal perubatan berdaftar."
+                }
+            },
+            en: {
+                hero: {
+                    title: "CERVICAL CANCER SCREENING",
+                    subtitle: "Prevention starts with early detection.\nKnow your status today through this platform.",
+                    btnCheck: "Check My Eligibility",
+                    btnFaq: "Read FAQs"
+                },
+                cards: [
+                    { title: "Early Prevention", desc: "Cervical cancer is fully preventable if pre-cancerous changes are detected and treated early." },
+                    { title: "Safe Testing", desc: "Screening tests like HPV DNA are modern, safe, and highly accurate." },
+                    { title: "Regular Screening", desc: "Takes only a few minutes every 3-5 years to protect your future health." }
+                ],
+                quizSection: {
+                    title: "Check Your Screening Eligibility",
+                    desc: "Answer a few simple questions below to find out if you are recommended to screen now.",
+                    startTitle: "Risk Assessment Test",
+                    startDesc: "Please answer honestly. This information is strictly to determine your eligibility and will not be permanently stored.",
+                    startBtn: "Start Questionnaire",
+                    questionProgress: "Question {current} of {total}",
+                    completeText: "Complete",
+                    backBtn: "Back"
+                },
+                questions: [
+                    {
+                        id: 'age',
+                        question: 'What is your current age range?',
+                        options: [
+                            { label: 'Under 30 years old', value: 'under_30' },
+                            { label: '30 to 65 years old', value: '30_65' },
+                            { label: 'Over 65 years old', value: 'over_65' }
+                        ]
+                    },
+                    {
+                        id: 'sexual_activity',
+                        question: 'Are you married or have you ever been sexually active?',
+                        options: [
+                            { label: 'Yes', value: 'yes' },
+                            { label: 'Never', value: 'no' }
+                        ]
+                    },
+                    {
+                        id: 'last_screening',
+                        question: 'When was the last time you had a Cervical Cancer screening?',
+                        options: [
+                            { label: 'Within recommended timeframe (< 1-3 yrs for Pap Smear / 5 yrs for HPV)', value: 'recent' },
+                            { label: 'Overdue', value: 'overdue' },
+                            { label: 'Never been screened', value: 'never' }
+                        ]
+                    },
+                    {
+                        id: 'symptoms',
+                        question: 'Are you experiencing symptoms such as abnormal vaginal bleeding (after menopause, between periods, or after sex), or pelvic pain?',
+                        options: [
+                            { label: 'Yes, I have these symptoms', value: 'yes' },
+                            { label: 'No', value: 'no' }
+                        ]
+                    }
+                ],
+                results: {
+                    urgent: { title: 'Medical Attention Needed', message: 'Based on your symptoms, you are advised to see a specialist IMMEDIATELY for further examination. Do not wait for routine screening.', btnText: 'Book Clinic Appointment Now' },
+                    low_risk: { title: 'Very Low Risk', message: 'Since you have never been sexually active, your risk of getting cervical cancer is very low. Routine screening is usually not needed at this time.' },
+                    consult: { title: 'Consult Medical Officer', message: 'General guidelines recommend regular screening for women aged 30-65. Please discuss with your doctor if screening is needed for your age.' },
+                    protected: { title: 'You Are Still Protected', message: 'Congratulations! Since your screening record is still within the recommended timeframe, you do not need to screen now. Continue your routine schedule in the future.' },
+                    eligible: { title: 'You Are Eligible For Screening!', message: 'Based on your answers, you are highly recommended to undergo cervical cancer screening. Early detection saves lives.', btnText: 'Register for Screening Now (Google Form)' },
+                    unknown: { title: 'Please Refer to Nearby Clinic', message: 'Please visit a nearby health clinic for advice on cervical cancer screening.' },
+                    retakeBtn: "Retake assessment",
+                    disclaimer: "*This assessment is a basic guide only and does not replace professional medical advice."
+                },
+                faqSection: {
+                    title: "Frequently Asked Questions (FAQ)",
+                    desc: "Learn more about cervical cancer and the screening process.",
+                    list: [
+                        { question: "What is cervical cancer screening?", answer: "Cervical cancer screening is a test to detect abnormal cells or Human Papillomavirus (HPV) infection on the cervix before they turn into cancer. Common tests are Pap Smear or HPV DNA Test." },
+                        { question: "Who should undergo this screening?", answer: "All women aged 30 to 65 years who have been or are sexually active are advised to undergo regular screening, even if you have received the HPV vaccine." },
+                        { question: "Is the screening process painful?", answer: "The process is usually painless, but you may feel slight discomfort (like mild pressure). It is very quick and takes only a few minutes." },
+                        { question: "How often should I get screened?", answer: "A Pap Smear should be done once a year. If results are normal for 2 consecutive years, the test can be repeated every 3 years. For the HPV Test, it is recommended every 5 years." }
+                    ]
+                },
+                footer: {
+                    copyright: "© 2026 Cervical Cancer Screening Campaign Malaysia.",
+                    disclaimer: "This platform is provided for public awareness purposes. Any health information should be referred to a registered medical practitioner."
+                }
+            },
+            zh: {
+                hero: {
+                    title: "子宫颈癌筛查",
+                    subtitle: "预防始于及早发现。\n立即通过本平台了解您的健康状况。",
+                    btnCheck: "检查我的资格",
+                    btnFaq: "阅读常见问题"
+                },
+                cards: [
+                    { title: "及早预防", desc: "如果及早发现并治疗癌前病变，子宫颈癌是完全可以预防的。" },
+                    { title: "安全测试", desc: "HPV DNA等筛查测试是现代、安全且高度准确的。" },
+                    { title: "定期筛查", desc: "每3-5年只需几分钟，即可保护您未来的健康。" }
+                ],
+                quizSection: {
+                    title: "检查您的筛查资格",
+                    desc: "请回答以下几个简单问题，了解您目前是否被建议进行筛查。",
+                    startTitle: "风险评估测试",
+                    startDesc: "请如实回答。此信息仅用于确定您的资格，不会被永久保存。",
+                    startBtn: "开始问卷",
+                    questionProgress: "第 {current} 题，共 {total} 题",
+                    completeText: "完成",
+                    backBtn: "返回"
+                },
+                questions: [
+                    {
+                        id: 'age',
+                        question: '您目前的年龄范围是？',
+                        options: [
+                            { label: '30岁以下', value: 'under_30' },
+                            { label: '30至65岁', value: '30_65' },
+                            { label: '65岁以上', value: 'over_65' }
+                        ]
+                    },
+                    {
+                        id: 'sexual_activity',
+                        question: '您已婚或曾经有性生活吗？',
+                        options: [
+                            { label: '是', value: 'yes' },
+                            { label: '从未', value: 'no' }
+                        ]
+                    },
+                    {
+                        id: 'last_screening',
+                        question: '您最后一次进行子宫颈癌筛查是什么时候？',
+                        options: [
+                            { label: '仍在建议期限内（巴氏涂片 < 1-3年 / HPV < 5年）', value: 'recent' },
+                            { label: '已逾期', value: 'overdue' },
+                            { label: '从未进行筛查', value: 'never' }
+                        ]
+                    },
+                    {
+                        id: 'symptoms',
+                        question: '您是否有异常阴道出血（绝经后、两次月经之间或性交后）或骨盆疼痛等症状？',
+                        options: [
+                            { label: '是，我有这些症状', value: 'yes' },
+                            { label: '否', value: 'no' }
+                        ]
+                    }
+                ],
+                results: {
+                    urgent: { title: '需要就医', message: '根据您所经历的症状，建议您【立即】去看专科医生进行进一步检查。请不要等待常规筛查。', btnText: '立即预约诊所' },
+                    low_risk: { title: '风险极低', message: '由于您从未有性生活，患子宫颈癌的风险非常低。目前通常不需要进行常规筛查。' },
+                    consult: { title: '咨询医务人员', message: '一般指南建议30-65岁的女性定期进行筛查。请与您的医生讨论您的年龄是否需要筛查。' },
+                    protected: { title: '您仍在保护期内', message: '恭喜！由于您的筛查记录仍在建议的期限内，您现在无需进行筛查。请在未来继续您的常规筛查计划。' },
+                    eligible: { title: '您符合筛查资格！', message: '根据您的回答，强烈建议您进行子宫颈癌筛查。及早发现可以挽救生命。', btnText: '立即注册筛查 (Google Form)' },
+                    unknown: { title: '请前往附近的诊所', message: '请前往附近的健康诊所获取有关子宫颈癌筛查的建议。' },
+                    retakeBtn: "重新评估",
+                    disclaimer: "*此评估仅供基本参考，不能替代专业的医疗建议。"
+                },
+                faqSection: {
+                    title: "常见问题解答 (FAQ)",
+                    desc: "了解更多关于子宫颈癌和筛查过程的信息。",
+                    list: [
+                        { question: "什么是子宫颈癌筛查？", answer: "子宫颈癌筛查是一种检测子宫颈异常细胞或人类乳头瘤病毒（HPV）感染的测试，以防止其转变为癌症。常见的测试是巴氏涂片（Pap Smear）或HPV DNA测试。" },
+                        { question: "谁应该进行这项筛查？", answer: "建议所有30至65岁、曾有或现有性生活的女性定期进行筛查，即使您已接种HPV疫苗。" },
+                        { question: "筛查过程痛苦吗？", answer: "过程通常不痛苦，但您可能会感到轻微不适（如轻微压力）。过程非常快，只需几分钟。" },
+                        { question: "我需要多久进行一次筛查？", answer: "巴氏涂片应每年进行一次。如果连续2年结果正常，随后的测试可以每3年重复一次。对于HPV测试，建议每5年进行一次。" }
+                    ]
+                },
+                footer: {
+                    copyright: "© 2026 马来西亚子宫颈癌筛查活动。",
+                    disclaimer: "本平台仅用于公众意识提升目的。任何健康信息均应向注册医生咨询。"
+                }
+            }
+        };
+
+        // State variables
+        let currentLang = 'ms';
+        let quizStarted = false;
+        let currentQuestion = 0;
+        let answers = {};
+        let quizCompleted = false;
+        let openFaqIndex = null;
+        const GoogleFormURL = "https://forms.gle/DE7SRgwkSN1s26jT9";
+
+        // DOM Elements
+        const el = (id) => document.getElementById(id);
+
+        // Language Setter
+        function setLang(lang) {
+            currentLang = lang;
+            
+            // Update buttons styling
+            ['ms', 'en', 'zh'].forEach(l => {
+                const btn = el(`btn-lang-${l}`);
+                if(l === lang) {
+                    btn.className = "px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-teal-800 shadow";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-full text-xs font-bold transition text-white hover:bg-white/20";
+                }
+            });
+
+            renderStaticContent();
+            renderQuiz();
+            renderFAQ();
+        }
+
+        // Render Static Text
+        function renderStaticContent() {
+            const t = content[currentLang];
+            
+            el('hero-title').innerText = t.hero.title;
+            el('hero-subtitle').innerText = t.hero.subtitle;
+            el('hero-btn-check').innerText = t.hero.btnCheck;
+            el('hero-btn-faq').innerText = t.hero.btnFaq;
+
+            for(let i=0; i<3; i++) {
+                el(`card-${i}-title`).innerText = t.cards[i].title;
+                el(`card-${i}-desc`).innerText = t.cards[i].desc;
+            }
+
+            el('quiz-title').innerText = t.quizSection.title;
+            el('quiz-desc').innerText = t.quizSection.desc;
+
+            el('faq-title').innerText = t.faqSection.title;
+            el('faq-desc').innerText = t.faqSection.desc;
+
+            el('footer-copyright').innerText = t.footer.copyright;
+            el('footer-disclaimer').innerText = t.footer.disclaimer;
+        }
+
+        // Quiz Logic
+        function startQuiz() {
+            quizStarted = true;
+            renderQuiz();
+        }
+
+        function handleAnswer(questionId, value) {
+            answers[questionId] = value;
+            const t = content[currentLang];
+            
+            if (currentQuestion < t.questions.length - 1) {
+                currentQuestion++;
+            } else {
+                quizCompleted = true;
+            }
+            renderQuiz();
+        }
+
+        function goBack() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuiz();
+            }
+        }
+
+        function resetQuiz() {
+            quizStarted = false;
+            currentQuestion = 0;
+            answers = {};
+            quizCompleted = false;
+            renderQuiz();
+        }
+
+        function getResultConfig() {
+            const { age, sexual_activity, last_screening, symptoms } = answers;
+            const res = content[currentLang].results;
+
+            if (symptoms === 'yes') {
+                return { ...res.urgent, status: 'urgent', showFormBtn: true, color: 'text-red-600', bg: 'bg-red-50', icon: 'alert' };
+            }
+            if (sexual_activity === 'no') {
+                return { ...res.low_risk, status: 'low_risk', showFormBtn: false, color: 'text-green-600', bg: 'bg-green-50', icon: 'check' };
+            }
+            if (age === 'under_30' || age === 'over_65') {
+                return { ...res.consult, status: 'consult', showFormBtn: false, color: 'text-blue-600', bg: 'bg-blue-50', icon: 'alert' };
+            }
+            if (last_screening === 'recent') {
+                return { ...res.protected, status: 'protected', showFormBtn: false, color: 'text-teal-600', bg: 'bg-teal-50', icon: 'check' };
+            }
+            if (age === '30_65' && (last_screening === 'overdue' || last_screening === 'never')) {
+                return { ...res.eligible, status: 'eligible', showFormBtn: true, color: 'text-rose-600', bg: 'bg-rose-50', icon: 'check' };
+            }
+            return { ...res.unknown, status: 'unknown', showFormBtn: false, color: 'text-gray-600', bg: 'bg-gray-50', icon: 'alert' };
+        }
+
+        // Render Quiz HTML
+        function renderQuiz() {
+            const container = el('quiz-container');
+            const t = content[currentLang];
+
+            if (!quizStarted && !quizCompleted) {
+                container.innerHTML = `
+                    <div class="p-8 text-center bg-slate-50 fade-in">
+                        <div class="bg-teal-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">${t.quizSection.startTitle}</h3>
+                        <p class="text-slate-600 mb-6 max-w-md mx-auto">${t.quizSection.startDesc}</p>
+                        <button onclick="startQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-lg transition">
+                            ${t.quizSection.startBtn}
+                        </button>
+                    </div>
+                `;
+            } else if (quizStarted && !quizCompleted) {
+                const q = t.questions[currentQuestion];
+                const progressText = t.quizSection.questionProgress.replace('{current}', currentQuestion + 1).replace('{total}', t.questions.length);
+                const progressPercent = Math.round(((currentQuestion) / t.questions.length) * 100);
+                const barWidth = ((currentQuestion + 1) / t.questions.length) * 100;
+
+                let optionsHtml = '';
+                q.options.forEach(opt => {
+                    optionsHtml += `
+                        <button onclick="handleAnswer('${q.id}', '${opt.value}')" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50 transition font-medium text-slate-700 flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-slate-300 mr-4 flex-shrink-0"></div>
+                            ${opt.label}
+                        </button>
+                    `;
+                });
+
+                container.innerHTML = `
+                    <div class="p-6 md:p-10 fade-in">
+                        <div class="mb-8">
+                            <div class="flex justify-between text-sm font-medium text-slate-500 mb-2">
+                                <span>${progressText}</span>
+                                <span>${progressPercent}% ${t.quizSection.completeText}</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-8 min-h-[120px]">
+                            <h3 class="text-xl md:text-2xl font-semibold text-slate-800 mb-6">${q.question}</h3>
+                            <div class="space-y-3">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            ${currentQuestion > 0 ? `<button onclick="goBack()" class="text-slate-500 hover:text-teal-600 font-medium px-4 py-2">${t.quizSection.backBtn}</button>` : '<div></div>'}
+                        </div>
+                    </div>
+                `;
+            } else {
+                const result = getResultConfig();
+                
+                let iconSvg = result.icon === 'check' 
+                    ? `<svg class="w-16 h-16 ${result.color}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                    : `<svg class="w-16 h-16 ${result.color}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+
+                let btnHtml = '';
+                if (result.showFormBtn) {
+                    btnHtml = `
+                        <div class="mb-8">
+                            <a href="${GoogleFormURL}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center w-full md:w-auto bg-rose-500 hover:bg-rose-600 text-white font-bold text-lg py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all">
+                                ${result.btnText}
+                                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <div class="p-8 text-center ${result.bg} fade-in">
+                        <div class="flex justify-center mb-6">
+                            ${iconSvg}
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 ${result.color}">${result.title}</h3>
+                        <p class="text-slate-700 mb-8 max-w-lg mx-auto text-lg">${result.message}</p>
+                        ${btnHtml}
+                        <button onclick="resetQuiz()" class="text-slate-500 hover:text-slate-800 underline font-medium">
+                            ${t.results.retakeBtn}
+                        </button>
+                        <p class="mt-8 text-xs text-slate-400 italic max-w-sm mx-auto">
+                            ${t.results.disclaimer}
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        // Render FAQ Logic
+        function toggleFaq(index) {
+            openFaqIndex = openFaqIndex === index ? null : index;
+            renderFAQ();
+        }
+
+        function renderFAQ() {
+            const container = el('faq-container');
+            const t = content[currentLang];
+            let html = '';
+
+            t.faqSection.list.forEach((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                const chevronSvg = isOpen 
+                    ? `<svg class="w-5 h-5 text-teal-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>`
+                    : `<svg class="w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
+                
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <button onclick="toggleFaq(${index})" class="w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition">
+                            <span class="font-semibold text-slate-800 pr-8">${faq.question}</span>
+                            ${chevronSvg}
+                        </button>
+                        ${isOpen ? `
+                            <div class="px-6 pb-5 text-slate-600 leading-relaxed border-t border-slate-100 pt-3 fade-in">
+                                ${faq.answer}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Initialize application on load
+        window.onload = () => {
+            setLang('ms');
+        };
+
+    </script>
+</body>
+</html>
